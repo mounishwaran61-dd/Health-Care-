@@ -15,6 +15,7 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = "sqlite:///./medicare.db"
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    CORS_ORIGIN_REGEX: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=".env",

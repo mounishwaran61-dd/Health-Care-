@@ -44,7 +44,7 @@ jobs:
   deploy-vercel-frontend:
     name: Deploy Frontend to Vercel
     needs: quality-gate
-    if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
+    if: ${{ vars.VERCEL_DEPLOY_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

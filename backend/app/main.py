@@ -29,6 +29,9 @@ app = FastAPI(
     title=settings.APP_NAME,
     description="REST API for MediCare – Healthcare Management System",
     version="1.0.0",
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json",
     lifespan=lifespan,
 )
 
@@ -44,7 +47,7 @@ app.add_middleware(
 
 @app.get("/", tags=["Health"])
 def root():
-    return {"status": "ok", "service": settings.APP_NAME, "docs": "/docs"}
+    return {"status": "ok", "service": settings.APP_NAME, "docs": "/api/docs"}
 
 
 @app.get("/api/health", tags=["Health"])
